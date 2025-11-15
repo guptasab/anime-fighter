@@ -1,0 +1,20 @@
+{
+  "name": "anime-fighter",
+  "version": "1.0.0",
+  "description": "Turn-based anime fighter game with character collection and pet system",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "deploy:netlify": "npm run build && netlify deploy --prod --dir=dist",
+    "deploy:gh-pages": "npm run build && gh-pages -d dist"
+  },
+  "keywords": ["game", "anime", "typescript"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "vite": "^5.0.0"
+  }
+}

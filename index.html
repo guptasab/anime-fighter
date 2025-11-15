@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Fighter - Open World</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>⚔️ Anime Fighter - Open World ⚔️</h1>
+            <div id="player-stats">
+                <span id="player-level">Level: 1</span>
+                <span id="player-kills">Kills: 0</span>
+                <span id="player-eggs">Eggs: 0</span>
+            </div>
+        </header>
+
+        <main>
+            <!-- World Canvas Screen -->
+            <div id="world-screen" class="screen active">
+                <canvas id="world-canvas"></canvas>
+                <div id="controls-hint">
+                    <p>🎮 <strong>WASD / Arrow Keys:</strong> Move</p>
+                    <p>💬 <strong>E / Space:</strong> Interact with NPCs</p>
+                    <p>🗺️ <strong>Minimap:</strong> Top right corner</p>
+                </div>
+            </div>
+
+            <!-- Character Collection Screen -->
+            <div id="character-screen" class="screen">
+                <h2>My Characters</h2>
+                <div id="character-list" class="character-grid"></div>
+                <button class="back-btn">Back to World</button>
+            </div>
+
+            <!-- Gacha Screen -->
+            <div id="gacha-screen" class="screen">
+                <h2>Character Gacha</h2>
+                <p>Try your luck to get a random anime character!</p>
+                <button id="btn-roll-gacha" class="action-btn">Roll Gacha</button>
+                <div id="gacha-result"></div>
+                <button class="back-btn">Back to World</button>
+            </div>
+
+            <!-- Pet Store Screen -->
+            <div id="pet-store-screen" class="screen">
+                <h2>Pet Store</h2>
+                <p>Hatch eggs to get powerful pets!</p>
+                <div id="pet-list" class="pet-grid"></div>
+                <button id="btn-hatch-egg" class="action-btn">Hatch Egg (Cost: 1 Egg)</button>
+                <div id="hatch-result"></div>
+                <button class="back-btn">Back to World</button>
+            </div>
+
+            <!-- Arena Screen -->
+            <div id="arena-screen" class="screen">
+                <h2>Fighting Arena</h2>
+                <div id="battle-area">
+                    <div class="fighter player-fighter">
+                        <h3 id="player-char-name">Your Character</h3>
+                        <div class="health-bar">
+                            <div id="player-health" class="health-fill"></div>
+                        </div>
+                        <p id="player-hp-text">HP: 100/100</p>
+                        <p id="player-char-stats"></p>
+                    </div>
+
+                    <div class="vs-text">VS</div>
+
+                    <div class="fighter enemy-fighter">
+                        <h3 id="enemy-char-name">Enemy</h3>
+                        <div class="health-bar">
+                            <div id="enemy-health" class="health-fill"></div>
+                        </div>
+                        <p id="enemy-hp-text">HP: 100/100</p>
+                        <p id="enemy-char-stats"></p>
+                    </div>
+                </div>
+
+                <div id="battle-log"></div>
+
+                <div id="battle-actions">
+                    <button id="btn-attack" class="action-btn">Attack</button>
+                    <button id="btn-special" class="action-btn">Special Ability</button>
+                    <button id="btn-defend" class="action-btn">Defend</button>
+                </div>
+
+                <button class="back-btn">Back to World</button>
+            </div>
+
+            <!-- NPC Dialogue Modal -->
+            <div id="npc-modal" class="modal">
+                <div class="modal-content">
+                    <h2 id="npc-name">NPC Name</h2>
+                    <p id="npc-dialogue">Dialogue text...</p>
+                    <div id="npc-actions"></div>
+                    <button id="btn-close-npc" class="back-btn">Close</button>
+                </div>
+            </div>
+
+            <!-- Battle Result Modal -->
+            <div id="battle-result-modal" class="modal">
+                <div class="modal-content">
+                    <h2 id="result-title">Victory!</h2>
+                    <p id="result-message"></p>
+                    <button id="btn-continue" class="action-btn">Continue</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
